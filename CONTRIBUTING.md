@@ -35,6 +35,12 @@ is also recommended for larger contributions here.  Smaller changes
 might also be performed using the buttons `edit` or `Web IDE` when
 viewing a file of your fork in GitLab’s Web interface.
 
+On Emacs 29 or newer, run `make check-modern`. It uses the bundled Org
+and ERT, treats package byte-compilation warnings as errors, and checks
+the export behavior without downloading dependencies or running source blocks.
+The historical HTML snapshots use an older Org version; keep them for the
+legacy `make check` and `make allcheck` targets.
+
 Please make sure that your merge requests pass tests (`make check`,
 maybe also `make allcheck` which sets up Docker images first).
 Depending on the nature of your changes, you may need to update the

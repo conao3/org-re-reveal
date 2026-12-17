@@ -49,7 +49,7 @@ REVEALTEST   := extra-scripts highlightjs klipsify klipsify-python noslide optio
 
 ##################################################
 
-.PHONY: all build diff check allcheck test clean clean-soft
+.PHONY: all build diff check check-modern allcheck test clean clean-soft
 
 all: build
 
@@ -67,6 +67,19 @@ build: $(ELS:%.el=%.elc)
 
 check: build
 	$(BATCH) -l $(TESTFILE) -f cort-test-run
+
+# Check against the Org bundled with Emacs, without fetching dependencies.
+# Compile copies so this target cannot leave stale bytecode in the checkout.
+check-modern:
+	@set -eu; \
+	  build_dir=$$(mktemp -d .org-re-reveal-check.XXXXXX); \
+	  trap 'rm -rf -- "$$build_dir"' EXIT; \
+	  cp $(ELS) "$$build_dir/"; \
+	  (cd "$$build_dir" && $(EMACS) -Q --batch -L . \
+	    --eval '(setq byte-compile-error-on-warn t)' \
+	    -f batch-byte-compile $(ELS)); \
+	  $(EMACS) -Q --batch -L "$$build_dir" \
+	    -l ./org-re-reveal-ert-tests.el -f ert-run-tests-batch-and-exit
 
 diff:
 	echo $(REVEALTEST) | xargs -n1 -t -I% bash -c "cd test-cases; diff -u expect-%.html test-%.html"

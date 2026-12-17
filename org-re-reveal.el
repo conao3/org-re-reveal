@@ -272,7 +272,7 @@ Alternatively, the string can also be the name of a file with the title
 slide's HTML code (containing the above escape sequences)."
   :group 'org-export-re-reveal
   :type '(choice (const :tag "No title slide" nil)
-                 (const :tag "Auto title slide" 'auto)
+                 (const :tag "Auto title slide" auto)
                  (string :tag "Custom title slide")))
 
 (defcustom org-re-reveal-transition "convex"
@@ -498,10 +498,10 @@ the title slide, and assign data-timing attributes to other headlines/slides."
 (defcustom org-re-reveal-extra-options nil
   "Extra options to be passed to Reveal.initialize().
 Useful to specify options without keyword in org-re-reveal, e.g.,
-\"controlsTutorial: false, controlsLayout: 'edges'\".
+\"controlsTutorial: false, controlsLayout: \\='edges\\='\".
 Individual options are separated by comma.
-For the current list of reveal.js options, see URL
-`https://github.com/hakimel/reveal.js/#configuration.'"
+For the current list of reveal.js options, see
+https://github.com/hakimel/reveal.js/#configuration."
   :group 'org-export-re-reveal
   :type '(choice string (const nil)))
 
@@ -585,8 +585,8 @@ Must constain exactly one %-sequence \"%s\"."
   '(markdown notes search zoom)
   "Default builtin plugins.
 
-By default,　variables related to multiplex are hidden.
-Include 'multiplex in this variable to enable it.
+By default, variables related to multiplex are hidden.
+Include `multiplex' in this variable to enable it.
 
 This variable, like any other variable, can be overridden
 in the org buffer comments as follows:
@@ -807,7 +807,7 @@ holding contextual information."
 CONTENTS holds the contents of the block.  INFO is a plist
 holding contextual information.
 
-If the block type is 'NOTES' (case-insensitive), transcode the block
+If the block type is \"NOTES\" (case-insensitive), transcode the block
 into a Reveal.js slide note.  Otherwise, export the block as by the HTML
 exporter."
   (let ((block-type (org-element-property :type special-block)))
@@ -2025,10 +2025,10 @@ attr_html plist."
                          "Use one audio file per item!  %s has %d, need %d"
                          frag-audio (length frag-audio) itemno))
             (if frag-audio
-                (cl-mapcar 'org-re-reveal--update-attr-html
-                           items frag-list style-list frag-index frag-audio)
-              (cl-mapcar 'org-re-reveal--update-attr-html
-                         items frag-list style-list frag-index)))
+                (cl-map nil #'org-re-reveal--update-attr-html
+                        items frag-list style-list frag-index frag-audio)
+              (cl-map nil #'org-re-reveal--update-attr-html
+                      items frag-list style-list frag-index)))
         (org-re-reveal--update-attr-html
          elem frag default-style frag-index frag-audio))
       elem)))
